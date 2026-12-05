@@ -2,8 +2,7 @@ import math
 
 
 def dedupe(sources: list[str]) -> list[str]:
-    """Several chunks can come from one document. Count each document once,
-    at the rank where it first appears."""
+ 
     seen, out = set(), []
     for s in sources:
         if s not in seen:
