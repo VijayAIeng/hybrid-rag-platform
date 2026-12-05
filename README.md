@@ -76,6 +76,14 @@ The right panel shows exactly which chunks the model saw, their page numbers and
 
 ![Enterprise RAG retrieved sources](Screenshots/2.png)
 
+## RAG Testing Dataset
+
+The following document was used as the source dataset for testing and evaluating the RAG pipeline.
+
+- **Source Document:** [IT:IM Directive.pdf](https://github.com/VijayAIeng/hybrid-rag-platform/blob/main/IT%3AIM%20Directive.pdf)
+
+The document includes predefined questions and their expected answers, which were used to evaluate the retrieval accuracy and response quality of the RAG system.
+
 ![Enterprise RAG retrieved sources](Screenshots/3.png)
 
 ---
