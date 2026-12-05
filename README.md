@@ -68,13 +68,15 @@ A small model cannot memorize anything, so it is only as good as the five passag
 
 I upload documents in the sidebar, ask a question, and watch the answer stream in. Citations like `[1]` are clickable and jump to the matching source.
 
-![Enterprise RAG chat interface](docs/images/enterprise-rag-chat.png)
+![Enterprise RAG chat interface](Screenshots/1.png)
 
 ### Retrieved sources next to the answer
 
 The right panel shows exactly which chunks the model saw, their page numbers and a relevance bar. When an answer looks wrong, I can see in seconds whether retrieval or generation failed.
 
-![Enterprise RAG retrieved sources](docs/images/enterprise-rag-sources.png)
+![Enterprise RAG retrieved sources](Screenshots/2.png)
+
+![Enterprise RAG retrieved sources](Screenshots/3.png)
 
 ---
 
