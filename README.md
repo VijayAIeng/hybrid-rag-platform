@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Enterprise RAG
 
 Ask questions about your company documents and get answers with clickable citations. Everything runs locally: a hybrid retrieval pipeline over a Qdrant vector database, a cross-encoder reranker, a local Qwen3.5-4B model for generation, a FastAPI backend and a Next.js chat UI.
@@ -450,3 +451,6 @@ Make small commits as you improve things ("tune chunk size", "add eval results")
 ## License
 
 MIT (add a `LICENSE` file before publishing).
+=======
+# hybrid-rag-platform
+>>>>>>> 4ef08c75e0964a527944a9450bc2a4fa80af37be
