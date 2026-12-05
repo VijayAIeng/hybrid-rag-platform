@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise RAG</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--accent-soft:#eef2ff;--ok:#059669;--err:#dc2626;--shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0f19;--card:#141a29;--text:#f3f4f6;--muted:#9ca3af;--line:#232b3e;--accent:#818cf8;--accent-soft:#1e2340;--ok:#34d399;--err:#f87171;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:14.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#06b6d4);display:grid;place-items:center;color:#fff;font-weight:700}
+header h1{font-size:16px;margin:0}header small{color:var(--muted)}
+.pills{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill.ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px}
+.layout{flex:1;display:grid;grid-template-columns:290px 1fr 340px;min-height:0}
+aside{background:var(--card);padding:16px;overflow-y:auto}
+aside.left{border-right:1px solid var(--line)}aside.right{border-left:1px solid var(--line)}
+h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;color:var(--muted);transition:.15s}
+#drop:hover,#drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+#drop b{display:block;color:var(--text);margin-bottom:2px}
+.row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-top:8px;font-size:13px}
+.row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sub{color:var(--muted);font-size:12px}
+.row.ok .sub{color:var(--ok)}.row.err .sub{color:var(--err)}
+.x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;padding:0 4px}.x:hover{color:var(--err)}
+main{display:flex;flex-direction:column;min-width:0}
+#chat{flex:1;overflow-y:auto;padding:24px 20px}
+.wrap{max-width:740px;margin:0 auto}
+.hero{text-align:center;margin-top:9vh}.hero h2{font-size:26px;text-transform:none;letter-spacing:0;color:var(--text);margin-bottom:6px}
+.hero p{color:var(--muted);margin:0 0 22px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px;box-shadow:var(--shadow)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.msg{margin-bottom:18px;display:flex;gap:10px}
+.msg.user{justify-content:flex-end}
+.bubble{padding:11px 15px;border-radius:14px;max-width:88%;white-space:pre-wrap;word-wrap:break-word}
+.user .bubble{background:var(--accent);color:#fff;border-bottom-right-radius:4px}
+.bot .bubble{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:var(--shadow)}
+.av{width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.cite{border:0;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:0 6px;margin:0 1px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.cite:hover{background:var(--accent);color:#fff}
+.meta{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+.meta button{border:0;background:none;color:var(--muted);cursor:pointer;font:inherit;font-size:12px}.meta button:hover{color:var(--accent)}
+.dots span{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+form{display:flex;gap:10px;padding:14px 20px 18px;max-width:780px;width:100%;margin:0 auto}
+#q{flex:1;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;box-shadow:var(--shadow)}
+#q:focus{outline:2px solid var(--accent);border-color:transparent}
+#send{padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#send:disabled{opacity:.5;cursor:default}
+.src{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;transition:.2s}
+.src.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.src .top{display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px}
+.src .n{background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;font-size:12px}
+.src .file{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:4px;border-radius:4px;background:var(--line);margin:8px 0}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#4f46e5,#06b6d4)}
+.src p{margin:0;font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.src p.open{display:block}
+.empty{color:var(--muted);font-size:13px}
+@media(max-width:1100px){.layout{grid-template-columns:260px 1fr}aside.right{display:none}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside.left{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">R</div>
+  <div><h1>Enterprise RAG</h1><small>Hybrid search · reranking · local LLM</small></div>
+  <div class="pills"><span class="pill ok" id="p-model">connecting...</span><span class="pill" id="p-chunks">0 chunks</span></div>
+</header>
+<div class="layout">
+  <aside class="left">
+    <h2>Upload documents</h2>
+    <div id="drop"><b>Drop files here</b>or click to browse<br><small>PDF, DOCX, TXT, MD</small></div>
+    <input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md" hidden>
+    <div id="queue"></div>
+    <h2 style="margin-top:22px">Library</h2>
+    <div id="docs"><div class="empty">No documents yet.</div></div>
+  </aside>
+  <main>
+    <div id="chat"><div class="wrap" id="thread">
+      <div class="hero" id="hero">
+        <h2>Ask your documents anything</h2>
+        <p>Answers are grounded in your files, with citations you can click.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div></div>
+    <form id="form"><input id="q" placeholder="Ask a question about your documents" autocomplete="off"><button id="send">Send</button></form>
+  </main>
+  <aside class="right">
+    <h2>Retrieved sources</h2>
+    <div id="sources"><div class="empty">Sources for each answer appear here.</div></div>
+  </aside>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const thread = $("#thread"), chat = $("#chat"), srcBox = $("#sources");
+let history = [];
+
+const EXAMPLES = ["Summarize the main points of the uploaded documents", "What are the key policies or rules mentioned?", "List any deadlines, dates or numbers I should know"];
+EXAMPLES.forEach((t) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t; b.onclick = () => ask(t); $("#chips").appendChild(b); });
+
+async function refresh() {
+  try {
+    const h = await (await fetch("/api/health")).json();
+    $("#p-model").textContent = h.llm; $("#p-chunks").textContent = h.chunks.toLocaleString() + " chunks";
+    const docs = await (await fetch("/api/documents")).json();
+    const box = $("#docs"); box.innerHTML = "";
+    if (!docs.length) box.innerHTML = '<div class="empty">No documents yet.</div>';
+    docs.forEach((d) => {
+      const r = document.createElement("div"); r.className = "row";
+      r.innerHTML = '<div class="name"><div></div><div class="sub"></div></div><button class="x" title="Delete">×</button>';
+      r.querySelector(".name div").textContent = d.source;
+      r.querySelector(".sub").textContent = d.chunks + " chunks";
+      r.querySelector(".x").onclick = async () => { await fetch("/api/documents?source=" + encodeURIComponent(d.source), { method: "DELETE" }); refresh(); };
+      box.appendChild(r);
+    });
+  } catch { $("#p-model").textContent = "offline"; }
+}
+
+async function uploadFiles(files) {
+  for (const f of files) {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<div class="name"><div></div><div class="sub">Indexing...</div></div>';
+    row.querySelector(".name div").textContent = f.name; $("#queue").prepend(row);
+    const fd = new FormData(); fd.append("file", f);
+    try {
+      const res = await fetch("/api/ingest", { method: "POST", body: fd }); const body = await res.json();
+      if (!res.ok) throw new Error(body.detail || "failed");
+      row.classList.add("ok"); row.querySelector(".sub").textContent = "✓ " + body.chunks + " chunks indexed";
+    } catch (e) { row.classList.add("err"); row.querySelector(".sub").textContent = e.message; }
+    refresh();
+  }
+}
+const drop = $("#drop");
+drop.onclick = () => $("#file").click();
+$("#file").onchange = (e) => { uploadFiles([...e.target.files]); e.target.value = ""; };
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove("over"); uploadFiles([...e.dataTransfer.files]); };
+
+function addUser(text) { const m = document.createElement("div"); m.className = "msg user"; const b = document.createElement("div"); b.className = "bubble"; b.textContent = text; m.appendChild(b); thread.appendChild(m); }
+function addBot() {
+  const m = document.createElement("div"); m.className = "msg bot";
+  m.innerHTML = '<div class="av">AI</div><div><div class="bubble"><span class="dots"><span></span><span></span><span></span></span></div><div class="meta"></div></div>';
+  thread.appendChild(m); return { bubble: m.querySelector(".bubble"), meta: m.querySelector(".meta") };
+}
+function renderAnswer(el, text) {
+  el.textContent = "";
+  text.split(/(\[\d+\])/g).forEach((part) => {
+    const n = part.match(/^\[(\d+)\]$/);
+    if (n) { const b = document.createElement("button"); b.className = "cite"; b.textContent = n[1]; b.onclick = () => focusSource(+n[1]); el.appendChild(b); }
+    else el.appendChild(document.createTextNode(part));
+  });
+}
+function showSources(list) {
+  srcBox.innerHTML = ""; if (!list.length) { srcBox.innerHTML = '<div class="empty">No relevant passages found.</div>'; return; }
+  const sc = list.map((s) => s.score), lo = Math.min(...sc), hi = Math.max(...sc);
+  list.forEach((s, i) => {
+    const d = document.createElement("div"); d.className = "src"; d.id = "src-" + (i + 1);
+    const pct = 30 + ((s.score - lo) / (hi - lo || 1)) * 70;
+    d.innerHTML = '<div class="top"><span class="n"></span><span class="file"></span></div><div class="bar"><i></i></div><p></p>';
+    d.querySelector(".n").textContent = i + 1;
+    d.querySelector(".file").textContent = s.source + (s.page ? " · p." + s.page : "");
+    d.querySelector("i").style.width = pct + "%";
+    const p = d.querySelector("p"); p.textContent = s.text; p.title = "Click to expand"; p.onclick = () => p.classList.toggle("open");
+    srcBox.appendChild(d);
+  });
+}
+function focusSource(n) {
+  document.querySelectorAll(".src").forEach((e) => e.classList.remove("hl"));
+  const el = $("#src-" + n); if (el) { el.classList.add("hl"); el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+
+async function ask(text) {
+  $("#hero")?.remove(); addUser(text);
+  const { bubble, meta } = addBot(); let answer = "", info = {};
+  $("#send").disabled = true; chat.scrollTop = chat.scrollHeight;
+  try {
+    const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, history }) });
+    if (!res.ok) throw new Error("server returned " + res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "";
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const frames = buf.split("\n\n"); buf = frames.pop();
+      for (const fr of frames) {
+        const ev = fr.match(/^event: (.*)$/m)?.[1], data = JSON.parse(fr.match(/^data: (.*)$/m)?.[1] ?? "null");
+        if (ev === "sources") { showSources(data); info.n = data.length; }
+        if (ev === "meta") info.ret = data.retrieval_ms;
+        if (ev === "token") { answer += data; renderAnswer(bubble, answer); chat.scrollTop = chat.scrollHeight; }
+        if (ev === "done") info.total = data.total_ms;
+      }
+    }
+    history.push({ role: "user", content: text }, { role: "assistant", content: answer });
+    meta.innerHTML = "<span></span><button>Copy</button>";
+    meta.querySelector("span").textContent = `${info.n ?? 0} sources · retrieved in ${info.ret} ms · answered in ${(info.total / 1000).toFixed(1)} s`;
+    meta.querySelector("button").onclick = (e) => { navigator.clipboard.writeText(answer); e.target.textContent = "Copied"; };
+  } catch (err) { bubble.textContent = "Something went wrong: " + err.message; }
+  $("#send").disabled = false; $("#q").focus();
+}
+$("#form").onsubmit = (e) => { e.preventDefault(); const t = $("#q").value.trim(); if (t) { $("#q").value = ""; ask(t); } };
+refresh();
+</script>
+</body>
+</html>

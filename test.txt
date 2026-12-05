@@ -1,0 +1,97 @@
+1. Basic factual retrieval
+ID	Question	Expected answer
+Q001	What is the purpose of the EPA Access Control Procedure?	To facilitate implementation of EPA security control requirements for the Access Control (AC) family identified in NIST SP 800-53 Revision 5.
+Q002	What is the policy number?	CIO 2150-P-01.4.
+Q003	Who issued this procedure?	The EPA Chief Information Officer, pursuant to Delegation 1-19.
+Q004	Which systems are covered by this procedure?	All United States EPA information and information systems, including those used, managed, or operated by contractors, other agencies, or organizations on behalf of EPA.
+Q005	Who is the intended audience?	Senior Information Officials, Information Security Officers, EPA System Owners or their designees, Service Managers, EPA employees, contractors, and other users of EPA information systems.
+Q006	Which NIST publication does this procedure follow?	NIST SP 800-53 Revision 5.
+Q007	Which previous procedure does this document supersede?	CIO 2150-P-01.3, dated June 8, 2023.
+Q008	When was the document form revised?	May 10, 2024.
+
+2. Exact-value retrieval
+These questions are particularly useful for checking whether your RAG retrieves the correct chunks and numerical values.
+ID	Question	Expected answer
+Q009	How frequently must EPA review system accounts?	Every 60 days.
+Q010	How many invalid logon attempts are permitted?	A maximum of five consecutive invalid attempts within 15 minutes.
+Q011	How long must an account be locked after exceeding unsuccessful logon attempts?	30 minutes or until authorized release or successful challenge-response authentication.
+Q012	What is the inactivity period for device locking?	A maximum of 15 minutes for Moderate and High systems.
+Q013	After how much inactivity should a user session terminate?	90 minutes for Moderate and High systems, subject to the specified conditions or trigger events.
+Q014	What is the required inactivity logout period under AC-2(5)?	30 minutes for Moderate and High systems.
+Q015	How often must privileged-user privileges be reviewed?	Quarterly.
+Q016	How soon must high-risk individuals' accounts be disabled?	Immediately, but no later than one hour after discovery.
+
+3. Account management and access control
+ID	Question	Expected answer
+Q017	Who approves requests for creating user accounts?	The Information Owner (IO).
+Q018	Who is responsible for implementing the Access Control Procedure?	SIOs, ISOs, EPA System Owners or their official designees, and Service Managers for systems operated on behalf of EPA.
+Q019	What must be specified for every system account?	Authorized users, group and role membership, access authorizations or privileges, and required system-specific attributes.
+Q020	When should account managers and ISO/ISSO be notified about accounts that are no longer required?	Within three days.
+Q021	What is the notification requirement when an employee is involuntarily terminated?	Within four hours of departure.
+Q022	What is the notification requirement when an employee voluntarily terminates employment?	On the same day of departure.
+Q023	When should account managers be notified about changes in an individual's system usage or need-to-know?	Within three days.
+Q024	What is the principle of least privilege?	Allowing only authorized access necessary for users or processes acting on their behalf to accomplish assigned organizational tasks.
+Q025	Who can have privileged accounts?	System administrators, security administrators, systems assurance and security groups, or other personnel or roles with approved justification.
+Q026	What happens when a privileged user's privileges are no longer required?	The privileges must be reassigned or removed to reflect organizational mission and business needs.
+Q027	Must privileged functions be logged?	Yes. AC-6(9) requires logging the execution of privileged functions for Moderate and High systems.
+Q028	Can non-privileged users execute privileged functions?	No. AC-6(10) requires preventing non-privileged users from executing privileged functions.
+Q029	What does separation of duties mean?	Assigning duties so that users do not have all the authority or information access needed to perform fraudulent activity without collusion.
+Q030	What does access enforcement require?	Enforcing approved authorizations for logical access to information and system resources in accordance with applicable access control policies.
+
+4. System-level policy questions
+ID	Question	Expected answer
+Q031	What happens to temporary and emergency accounts after their need expires?	They must be automatically removed immediately after the need expires for Moderate and High systems.
+Q032	When should expired accounts be disabled?	Within 15 days.
+Q033	What is the inactivity threshold for disabling accounts on High systems?	15 days of inactivity.
+Q034	What is the inactivity threshold for disabling accounts on Moderate systems?	45 days of inactivity.
+Q035	Which account activities must be automatically audited?	Account creation, modification, enabling, disabling, and removal.
+Q036	What is the concurrent session restriction for High systems?	Limit concurrent sessions for each user to zero or configure the system not to allow concurrent sessions.
+Q037	What must happen when a device lock is activated?	Further system access must be prevented until the user reestablishes access using established identification and authentication procedures.
+Q038	What must a device lock do to previously visible information?	Conceal it using a publicly viewable image.
+Q039	What is required for remote access?	Usage restrictions, configuration and connection requirements, implementation guidance, and authorization of each remote access type before connections are allowed.
+Q040	How must remote access sessions be protected?	Through cryptographic mechanisms protecting confidentiality and integrity for Moderate and High systems.
+Q041	What must be done before wireless access is allowed?	Establish configuration and connection requirements and implementation guidance, and authorize each type of wireless access.
+Q042	What encryption is required for EPA mobile devices?	Full-device encryption for Moderate and High systems.
+Q043	Can employees use external systems to process EPA-controlled information?	Only under established terms and conditions and applicable controls, or after meeting the verification or agreement requirements of AC-20(1).
+Q044	What must be done before publishing information publicly?	Authorized individuals must review proposed content to ensure it does not contain nonpublic information.
+Q045	How frequently must publicly accessible content be reviewed for nonpublic information?	At least annually.
+
+5. Multi-hop reasoning questions
+These are especially important for testing enterprise RAG because answers require connecting multiple sections of the same document.
+ID	Question	Expected answer
+Q046	An employee is involuntarily terminated. What notification deadline and high-risk account disabling requirement may apply?	Account managers and ISO/ISSO must be notified within four hours of departure. If the individual poses a significant security or privacy risk under AC-2(13), the account must be disabled immediately, no later than one hour after discovery.
+Q047	What are the differences between account review and privileged-user privilege review?	All system accounts must be reviewed every 60 days, while privileges assigned to privileged users must be reviewed quarterly.
+Q048	What are the differences between account inactivity disabling, inactivity logout, device locking, and session termination?	Account disabling occurs after 15 days of inactivity for High systems and 45 days for Moderate systems. Inactivity logout is required after more than 30 minutes. Device locking occurs after a maximum of 15 minutes. Session termination occurs after 90 minutes of inactivity or specified conditions for Moderate and High systems.
+Q049	What security measures apply when a privileged administrator accesses ordinary business functions?	Users with system administration and security-function roles must use non-privileged accounts or roles when accessing non-security functions.
+Q050	What controls apply to external systems handling EPA information?	EPA must establish terms and conditions and identify controls through an MOU, ISA, or contract. For Moderate and High systems, controls must be verified or approved connection or processing agreements retained before external use.
+Q051	What controls protect information sharing with external partners?	Authorized users must determine whether sharing partners' access authorizations match information access and use restrictions. Automated mechanisms or manual processes must assist sharing and collaboration decisions.
+Q052	What is the difference between access enforcement and information flow enforcement?	Access enforcement controls who can logically access information and system resources. Information flow enforcement controls where information can travel within and between systems.
+Q053	What are the requirements for publicly accessible information?	Designate authorized publishers, train them, review content before posting, and review publicly accessible content at least annually for nonpublic information.
+Q054	How are account management processes connected to employee termination and transfer processes?	Account management must align with personnel termination and transfer processes, including timely notifications and account changes.
+
+6. Scenario-based questions
+These simulate questions that an employee, security auditor, or system administrator might ask an enterprise RAG assistant.
+ID	Question	Expected answer
+Q055	An employee has not used a High system for 20 days. What should happen to the account?	The account should be disabled because the High-system inactivity threshold is 15 days.
+Q056	An employee has not used a Moderate system for 20 days. Must the account be disabled?	Not solely because of inactivity. The Moderate-system inactivity threshold is 45 days. Other disabling conditions may still apply.
+Q057	A user enters an incorrect password five times within 15 minutes. What should happen?	The account or node must automatically be locked for 30 minutes or until an authorized release or successful challenge-response authentication.
+Q058	An employee leaves a group that shares an account. What should happen to the shared account authenticator?	The organization must establish and implement a process for changing shared or group account authenticators when individuals are removed from the group.
+Q059	An administrator uses their privileged account to access a normal business application. Is this compliant?	The procedure requires users with administrative and security-function access to use non-privileged accounts or roles when accessing non-security functions.
+Q060	An employee accesses an EPA system remotely using an unencrypted connection. Is this compliant for a Moderate system?	No. Moderate systems must implement cryptographic mechanisms to protect the confidentiality and integrity of remote access sessions.
+Q061	A contractor wants to use a personal laptop to access EPA information. Is this automatically permitted?	No. Use of non-government-issued or controlled devices is prohibited except as authorized by the CIO. Applicable external-system conditions must also be satisfied.
+Q062	A team wants to publish a document on a public EPA website. What must happen first?	Authorized individuals must review the proposed content to ensure nonpublic information is not included.
+Q063	An employee's account is no longer needed. How soon must the relevant personnel be notified?	Within three days.
+Q064	An account has expired on a Moderate system. Can it remain enabled indefinitely?	No. It must be disabled within 15 days.
+Q065	A system allows wireless connections without prior authorization. Is this compliant?	No. Each type of wireless access must be authorized before connections are allowed.
+
+7. Negative questions and unanswerable questions
+A production RAG system must know when the answer is absent from its knowledge base. It must not invent answers.
+ID	Question	Expected answer
+Q066	What is the exact salary of an EPA Information Security Officer?	Not specified in the document.
+Q067	What is the name of the current EPA employee responsible for approving every individual account request?	The document identifies the Information Owner as the approver, but does not identify a specific individual's name.
+Q068	What is the exact budget allocated to implement the Access Control Procedure?	Not specified in the document.
+Q069	Which database technology does EPA use for account management?	Not specified in the document.
+Q070	What is the exact password complexity requirement?	Not specified in this procedure.
+Q071	What is the name of the EPA's internal identity management software?	Not specified in the document.
+Q072	How many EPA employees currently have privileged access?	Not specified in the document.
+Q073	What is the exact date of the next policy review?	Not specified. The document states that IT/IM directives are reviewed annually, but does not provide the next review date.
