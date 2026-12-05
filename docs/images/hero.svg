@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1f"/><stop offset="1" stop-color="#1b1446"/></linearGradient>
+<linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="0.5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<pattern id="d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#fff" fill-opacity="0.07"/></pattern>
+<style>
+.f{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.flow{stroke-dasharray:6 12;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-36}}
+.n{animation:pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.n2{animation-delay:.5s}.n3{animation-delay:1s}.n4{animation-delay:1.5s}.n5{animation-delay:2s}
+@keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+.rise{animation:rise 1.2s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style></defs>
+<rect width="1280" height="420" rx="24" fill="url(#bg)"/><rect width="1280" height="420" rx="24" fill="url(#d)"/>
+<rect width="1280" height="6" fill="url(#t)"/>
+<g class="rise">
+<text x="64" y="150" class="f" font-size="68" font-weight="800" fill="#f3f5ff">Enterprise RAG</text>
+<text x="64" y="200" class="f" font-size="26" font-weight="600" fill="url(#t)">Hybrid search. Reranking. A 4B model that runs on my machine.</text>
+<text x="64" y="244" class="f" font-size="19" fill="#a9b4d6">Dense + BM25 retrieval, Reciprocal Rank Fusion, cross-encoder reranking, streamed cited answers.</text>
+</g>
+<g class="f" font-size="16" font-weight="700">
+<rect x="64" y="290" width="150" height="38" rx="19" fill="#22d3ee"/><text x="139" y="315" text-anchor="middle" fill="#0a0f1f">Qwen3.5-4B</text>
+<rect x="226" y="290" width="140" height="38" rx="19" fill="#34d399"/><text x="296" y="315" text-anchor="middle" fill="#0a0f1f">Qdrant</text>
+<rect x="378" y="290" width="150" height="38" rx="19" fill="#fbbf24"/><text x="453" y="315" text-anchor="middle" fill="#0a0f1f">FastAPI</text>
+<rect x="540" y="290" width="130" height="38" rx="19" fill="#f472b6"/><text x="605" y="315" text-anchor="middle" fill="#0a0f1f">Next.js</text>
+<rect x="682" y="290" width="150" height="38" rx="19" fill="#8b5cf6"/><text x="757" y="315" text-anchor="middle" fill="#0a0f1f">100% local</text>
+</g>
+<text x="64" y="380" class="f" font-size="16" fill="#7f8ab0">Python 3.12 · FastAPI · Qdrant · Sentence Transformers · FastEmbed · Hugging Face Transformers</text>
+<g transform="translate(0,0)">
+<path class="flow" d="M960 120 L1060 200 M1060 200 L1160 120 M960 300 L1060 220 M1060 220 L1160 300 M1060 200 L1060 220" stroke="#8b5cf6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle class="n n1" cx="960" cy="120" r="22" fill="#22d3ee"/><circle class="n n2" cx="1160" cy="120" r="22" fill="#f472b6"/>
+<circle class="n n3" cx="1060" cy="210" r="34" fill="#fbbf24"/>
+<circle class="n n4" cx="960" cy="300" r="22" fill="#34d399"/><circle class="n n5" cx="1160" cy="300" r="22" fill="#8b5cf6"/>
+<text x="1060" y="216" text-anchor="middle" class="f" font-size="15" font-weight="800" fill="#0a0f1f">RRF</text>
+</g>
+</svg>
